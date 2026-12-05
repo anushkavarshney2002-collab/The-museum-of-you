@@ -245,53 +245,6 @@ function makePlaceholder(number){
 
 // Crop a 5-column x 2-row collage into ten separate images
 
-const photoFiles = [
- '20260926_120649.jpg',
- '6670ec02-3f0e-4c56-938e-53bef1f79dc5.png',
- 'IMG-20260130-WA0016.jpg',
- 'IMG-20260312-WA0018.jpg',
- 'IMG-20260503-WA0148.jpg',
- 'IMG-20260921-WA0005.jpg',
- 'IMG-20260924-WA0007.jpg',
- 'IMG-20261020-WA0203.jpg',
- 'IMG_20250916_174252.jpg',
- 'Picsart_26-10-20_23-46-04-466.jpg'
-];
-
-function createPhotoTexture(index){
- const canvas=document.createElement('canvas');
- canvas.width=500;
- canvas.height=360;
-
- const ctx=canvas.getContext('2d');
- const texture=new THREE.CanvasTexture(canvas);
- texture.colorSpace=THREE.SRGBColorSpace;
-
- ctx.drawImage(makePlaceholder(index+1).image,0,0,500,360);
-
- const img=new Image();
-
- img.onload=()=>{
-  const scale=Math.max(500/img.width,360/img.height);
-  const w=img.width*scale;
-  const h=img.height*scale;
-
-  ctx.clearRect(0,0,500,360);
-  ctx.drawImage(img,(500-w)/2,(360-h)/2,w,h);
-
-  texture.needsUpdate=true;
- };
-
- img.onerror=()=>{
-  console.log('Photo not found:',photoFiles[index]);
- };
-
- img.src=photoFiles[index];
-
- return texture;
-}
-
-
 function addFrames(){
  for(let i=0;i<10;i++){
   const col=i%5;
