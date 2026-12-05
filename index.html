@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Museum of You ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#f8f5ef;font-family:Georgia,serif}
+#scene{position:fixed;inset:0}
+#intro{
+ position:fixed;inset:0;z-index:5;
+ background:linear-gradient(#fffdf8,#eee5d7);
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:25px;
+}
+#intro h1{font-size:clamp(35px,8vw,65px);color:#94713b;margin:10px}
+#intro p{color:#76634d;font-size:17px}
+button{
+ border:1px solid #b79559;background:#fffaf0;color:#76592e;
+ padding:13px 20px;border-radius:30px;font-size:15px;
+ cursor:pointer;font-family:inherit;
+}
+#enter{background:#a98445;color:white;margin-top:20px}
+#heading{
+ position:fixed;top:14px;left:0;right:0;text-align:center;
+ color:#876638;pointer-events:none;font-size:19px;
+ text-shadow:0 1px 5px white;
+}
+#instructions{
+ position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+ background:#ffffffdf;padding:9px 15px;border-radius:20px;
+ color:#76592e;font:13px Arial;white-space:nowrap;
+}
+#controls{
+ position:fixed;bottom:65px;left:15px;display:none;
+ grid-template-columns:repeat(3,48px);gap:5px;
+}
+#controls button{padding:12px 0;background:#fffdf0dd}
+#letter{
+ display:none;position:fixed;inset:0;z-index:8;
+ background:#0008;align-items:center;justify-content:center;padding:20px;
+}
+.paper{
+ background:#fffaf0;border:2px solid #c5a46b;
+ border-radius:12px;padding:28px;max-width:440px;width:100%;
+ text-align:center;color:#73552e;line-height:1.8;
+ max-height:85vh;overflow:auto;
+}
+#photo{
+ display:none;position:fixed;inset:0;z-index:9;
+ background:#000c;align-items:center;justify-content:center;padding:20px;
+}
+#photo img{max-width:90vw;max-height:70vh;object-fit:contain;border:9px solid #c5a46b}
+#photoClose{position:absolute;top:20px;right:20px}
+#birthday{position:fixed;top:55px;right:15px;z-index:3}
+</style>
+</head>
+<body>
+
+<div id="scene"></div>
+
+<div id="intro">
+ <div style="font-size:48px">🏛️✨</div>
+ <h1>The Museum of You</h1>
+ <p>A Rare Antique Piece</p>
+ <p>One of One · Priceless · Irreplaceable</p>
+ <p style="font-size:14px">A little birthday museum made with lots of love ❤️</p>
+ <button id="enter">ENTER THE MUSEUM</button>
+</div>
+
+<div id="heading">THE MUSEUM OF YOU</div>
+<button id="birthday" onclick="showLetter()">💌 Birthday Letter</button>
+
+<div id="instructions">Use arrow keys / WASD or the touch controls to explore</div>
+
+<div id="controls">
+ <span></span><button data-move="forward">▲</button><span></span>
+ <button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
+</div>
+
+<div id="letter">
+ <div class="paper">
+  <div style="font-size:35px">🎂❤️</div>
+  <h2>Happy Birthday, Naman!</h2>
+  <p>To my favourite antique piece,</p>
+  <p>
+   Some things are rare, some things are priceless,
+   and then there is you.
+   This little museum is filled with memories,
+   moments and pieces of our story.
+  </p>
+  <p>Thank you for being my favourite person and my forever memory.</p>
+  <h3>One of One. Always. ❤️</h3>
+  <button onclick="hideLetter()">Close with love</button>
+ </div>
+</div>
+
+<div id="photo">
+ <button id="photoClose" onclick="closePhoto()">✕ Close</button>
+ <div style="text-align:center;color:white">
+  <img id="largePhoto" src="" alt="Our memory">
+  <p id="photoCaption"></p>
+ </div>
+</div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf5f0e8);
+scene.fog = new THREE.Fog(0xf5f0e8,22,42);
+
+const camera = new THREE.PerspectiveCamera(
+ 65,innerWidth/innerHeight,0.1,100
+);
+camera.position.set(0,3.2,10);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+document.getElementById('scene').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0xc8b79b,2));
+
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(2,10,7);
+light.castShadow=true;
+scene.add(light);
+
+function material(color,roughness=0.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+
+function cube(w,h,d,x,y,z,color){
+ const mesh=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),material(color)
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ scene.add(mesh);
+ return mesh;
+}
+
+// ONE GRAND GALLERY FLOOR
+cube(22,.35,19,0,-.2,0,0xe9e1d5);
+cube(22,12,.35,0,5.8,-9.5,0xfffdf8);
+cube(.35,12,19,-11,5.8,0,0xfaf7f0);
+cube(.35,12,19,11,5.8,0,0xfaf7f0);
+cube(22,.35,19,0,11.8,0,0xfffdf8);
+
+// Golden ceiling lights
+for(let x=-8;x<=8;x+=4){
+ const lamp=new THREE.PointLight(0xffe2ad,35,12);
+ lamp.position.set(x,10,-2);
+ scene.add(lamp);
+}
+
+// Photo frame materials
+const gold=material(0xc19a53,0.35);
+const dark=material(0x604b30);
+
+const photoNames=[
+ "Memory No. 1","Memory No. 2","Memory No. 3",
+ "Memory No. 4","Memory No. 5","Memory No. 6",
+ "Memory No. 7","Memory No. 8","Memory No. 9",
+ "Memory No. 10"
+];
+
+let photoURLs=[];
+let photoObjects=[];
+
+function makePlaceholder(number){
+ const c=document.createElement('canvas');
+ c.width=500;c.height=360;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#f2e9da';ctx.fillRect(0,0,500,360);
+ ctx.fillStyle='#a0804e';ctx.font='bold 35px Georgia';
+ ctx.textAlign='center';
+ ctx.fillText('Our Memory',250,160);
+ ctx.font='25px Georgia';
+ ctx.fillText('No. '+number,250,210);
+ return new THREE.CanvasTexture(c);
+}
+
+// Crop a 5-column x 2-row collage into ten separate images
+const collage=new Image();
+collage.src='collage.jpg';
+
+function createPhotoTexture(index){
+ const canvas=document.createElement('canvas');
+ canvas.width=500;canvas.height=360;
+ const ctx=canvas.getContext('2d');
+ if(collage.complete && collage.naturalWidth>0){
+  const cw=collage.naturalWidth/5;
+  const ch=collage.naturalHeight/2;
+  const col=index%5;
+  const row=Math.floor(index/5);
+  ctx.drawImage(collage,col*cw,row*ch,cw,ch,0,0,500,360);
+ }else{
+  ctx.drawImage(makePlaceholder(index+1).image,0,0,500,360);
+ }
+ const texture=new THREE.CanvasTexture(canvas);
+ texture.colorSpace=THREE.SRGBColorSpace;
+ return texture;
+}
+
+function addFrames(){
+ for(let i=0;i<10;i++){
+  const col=i%5;
+  const row=Math.floor(i/5);
+  const x=-8+col*4;
+  const y=row===0?7.5:4.1;
+  const z=-9.25;
+
+  // Gold frame border
+  const frame=new THREE.Group();
+  frame.position.set(x,y,z);
+  scene.add(frame);
+
+  const border=.13;
+  const width=2.65,height=2.25;
+
+  const top=new THREE.Mesh(new THREE.BoxGeometry(width,border,.18),gold);
+  top.position.y=height/2;
+  frame.add(top);
+
+  const bottom=top.clone();
+  bottom.position.y=-height/2;
+  frame.add(bottom);
+
+  const sideGeo=new THREE.BoxGeometry(border,height,.18);
+  const left=new THREE.Mesh(sideGeo,gold);
+  left.position.x=-width/2;
+  frame.add(left);
+
+  const right=left.clone();
+  right.position.x=width/2;
+  frame.add(right);
+
+  const picture=new THREE.Mesh(
+   new THREE.PlaneGeometry(width-.3,height-.3),
+   new THREE.MeshBasicMaterial({map:createPhotoTexture(i)})
+  );
+  picture.position.z=.105;
+  frame.add(picture);
+
+  frame.userData.index=i;
+  photoObjects.push(frame);
+ }
+}
+addFrames();
+
+// Floor decorative golden line
+for(let x=-9;x<=9;x+=2){
+ cube(.035,.02,16,x,.005,0,0xc6a66e);
+}
+
+// Couple avatars
+function makePerson(x,shirt,hat){
+ const group=new THREE.Group();
+
+ const body=new THREE.Mesh(
+  new THREE.CapsuleGeometry(.42,.8,5,10),
+  material(shirt)
+ );
+ body.position.y=1.15;
+ group.add(body);
+
+ const head=new THREE.Mesh(
+  new THREE.SphereGeometry(.42,24,24),
+  material(0xf2c7a6)
+ );
+ head.position.y=2.05;
+ group.add(head);
+
+ const hair=new THREE.Mesh(
+  new THREE.SphereGeometry(.44,20,16,0,Math.PI*2,0,Math.PI/2),
+  material(hat)
+ );
+ hair.position.y=2.17;
+ group.add(hair);
+
+ const eyeMat=new THREE.MeshBasicMaterial({color:0x38251d});
+ for(let ex of [-.14,.14]){
+  const eye=new THREE.Mesh(
+   new THREE.SphereGeometry(.035,10,10),eyeMat
+  );
+  eye.position.set(ex,2.08,.38);
+  group.add(eye);
+ }
+
+ group.position.set(x,0,2);
+ scene.add(group);
+ return group;
+}
+
+const avatar1=makePerson(-.65,0xb88c9c,0x49352e);
+const avatar2=makePerson(.65,0x8b9dbd,0x34251f);
+
+// Birthday cake
+const cakeBase=new THREE.Mesh(
+ new THREE.CylinderGeometry(.8,.85,.55,32),
+ material(0xf4d4d8)
+);
+cakeBase.position.set(8,.35,-3);
+scene.add(cakeBase);
+
+const icing=new THREE.Mesh(
+ new THREE.CylinderGeometry(.85,.85,.16,32),
+ material(0xfff5ec)
+);
+icing.position.set(8,.7,-3);
+scene.add(icing);
+
+const candle=new THREE.Mesh(
+ new THREE.CylinderGeometry(.045,.045,.5,12),
+ material(0xe7bd67)
+);
+candle.position.set(8,.99,-3);
+scene.add(candle);
+
+const flame=new THREE.Mesh(
+ new THREE.SphereGeometry(.12,12,12),
+ new THREE.MeshBasicMaterial({color:0xffa52c})
+);
+flame.position.set(8,1.3,-3);
+scene.add(flame);
+
+// Cake sign
+const sign=cube(2,.8,.12,8,2,-3,0xfff9ed);
+sign.material=material(0xfff8ed);
+const signCanvas=document.createElement('canvas');
+signCanvas.width=512;signCanvas.height=200;
+const sc=signCanvas.getContext('2d');
+sc.fillStyle='#fff8ed';sc.fillRect(0,0,512,200);
+sc.fillStyle='#94713b';sc.font='bold 48px Georgia';
+sc.textAlign='center';sc.fillText('HAPPY BIRTHDAY',256,115);
+sign.material=new THREE.MeshBasicMaterial({
+ map:new THREE.CanvasTexture(signCanvas)
+});
+
+// Museum welcome sign
+const welcome=cube(7,1.1,.15,0,10,-9.2,0xfff8ed);
+
+// Movement
+let keys={};
+let moving={forward:false,back:false,left:false,right:false};
+let started=false;
+
+window.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+document.querySelectorAll('[data-move]').forEach(btn=>{
+ const key=btn.dataset.move;
+ btn.addEventListener('pointerdown',()=>moving[key]=true);
+ btn.addEventListener('pointerup',()=>moving[key]=false);
+ btn.addEventListener('pointerleave',()=>moving[key]=false);
+ btn.addEventListener('pointercancel',()=>moving[key]=false);
+});
+
+document.getElementById('enter').onclick=()=>{
+ document.getElementById('intro').style.display='none';
+ document.getElementById('controls').style.display='grid';
+ started=true;
+};
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+renderer.domElement.addEventListener('click',event=>{
+ pointer.x=(event.clientX/innerWidth)*2-1;
+ pointer.y=-(event.clientY/innerHeight)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(photoObjects,true);
+ if(hits.length){
+  let object=hits[0].object;
+  while(object.parent && object.userData.index===undefined){
+   object=object.parent;
+  }
+  if(object.userData.index!==undefined)openPhoto(object.userData.index);
+ }
+});
+
+function openPhoto(index){
+ document.getElementById('largePhoto').src='collage.jpg';
+ document.getElementById('photoCaption').textContent=photoNames[index];
+ document.getElementById('photo').style.display='flex';
+}
+window.closePhoto=()=>document.getElementById('photo').style.display='none';
+
+window.showLetter=()=>{
+ document.getElementById('letter').style.display='flex';
+};
+window.hideLetter=()=>{
+ document.getElementById('letter').style.display='none';
+};
+
+let clock=new THREE.Clock();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+
+ avatar1.position.y=Math.abs(Math.sin(t*2))*.08;
+ avatar2.position.y=Math.abs(Math.sin(t*2+1))*.08;
+ flame.scale.y=1+Math.sin(t*9)*.2;
+
+ if(started){
+  const speed=.09;
+  if(keys.w||keys.arrowup||moving.forward)camera.position.z-=speed;
+  if(keys.s||keys.arrowdown||moving.back)camera.position.z+=speed;
+  if(keys.a||keys.arrowleft||moving.left)camera.position.x-=speed;
+  if(keys.d||keys.arrowright||moving.right)camera.position.x+=speed;
+
+  camera.position.x=THREE.MathUtils.clamp(camera.position.x,-9,9);
+  camera.position.z=THREE.MathUtils.clamp(camera.position.z,-7.5,8);
+  camera.position.y=3.2;
+ }
+ camera.lookAt(camera.position.x,3,camera.position.z-8);
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
