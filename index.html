@@ -446,11 +446,18 @@ document.querySelectorAll('[data-move]').forEach(btn=>{
  btn.addEventListener('pointercancel',()=>moving[key]=false);
 });
 
-document.getElementById('enter').onclick=()=>{
- document.getElementById('intro').style.display='none';
- document.getElementById('controls').style.display='grid';
- started=true;
-};
+
+document.getElementById('enter').addEventListener('click', function(){
+ document.getElementById('intro').style.display = 'none';
+ document.getElementById('controls').style.display = 'grid';
+ started = true;
+});
+
+document.getElementById('enter').addEventListener('touchend', function(){
+ document.getElementById('intro').style.display = 'none';
+ document.getElementById('controls').style.display = 'grid';
+ started = true;
+});
 
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
