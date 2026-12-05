@@ -170,8 +170,65 @@ const photoNames=[
  "Memory No. 10"
 ];
 
-let photoURLs=[];
-let photoObjects=[];
+
+const photoFiles = [
+ "20260926_120649.jpg",
+ "6670ec02-3f0e-4c56-938e-53bef1f79dc5.png",
+ "IMG-20260130-WA0016.jpg",
+ "IMG-20260312-WA0018.jpg",
+ "IMG-20260503-WA0148.jpg",
+ "IMG-20260921-WA0005.jpg",
+ "IMG-20260924-WA0007.jpg",
+ "IMG-20261020-WA0203.jpg",
+ "IMG_20250916_174252.jpg",
+ "Picsart_26-10-20_23-46-04-466.jpg"
+];
+
+let photoObjects = [];
+
+function createPhotoTexture(index) {
+ const canvas = document.createElement("canvas");
+ canvas.width = 500;
+ canvas.height = 360;
+
+ const ctx = canvas.getContext("2d");
+ ctx.fillStyle = "#f2e9da";
+ ctx.fillRect(0, 0, 500, 360);
+ ctx.fillStyle = "#a0804e";
+ ctx.font = "bold 30px Georgia";
+ ctx.textAlign = "center";
+ ctx.fillText("Our Memory " + (index + 1), 250, 180);
+
+ const texture = new THREE.CanvasTexture(canvas);
+ texture.colorSpace = THREE.SRGBColorSpace;
+
+ const img = new Image();
+ img.onload = () => {
+   const scale = Math.max(
+     500 / img.width,
+     360 / img.height
+   );
+   const w = img.width * scale;
+   const h = img.height * scale;
+
+   ctx.clearRect(0, 0, 500, 360);
+   ctx.drawImage(
+     img,
+     (500 - w) / 2,
+     (360 - h) / 2,
+     w,
+     h
+   );
+   texture.needsUpdate = true;
+ };
+
+ img.onerror = () => console.log(
+   "Could not load photo:", photoFiles[index]
+ );
+
+ img.src = photoFiles[index];
+ return texture;
+}
 
 function makePlaceholder(number){
  const c=document.createElement('canvas');
@@ -386,7 +443,7 @@ renderer.domElement.addEventListener('click',event=>{
 });
 
 function openPhoto(index){
- document.getElementById('largePhoto').src='collage.jpg';
+ document.getElementById('largePhoto').src = photoFiles[index];
  document.getElementById('photoCaption').textContent=photoNames[index];
  document.getElementById('photo').style.display='flex';
 }
