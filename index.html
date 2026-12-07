@@ -5,32 +5,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Museum of You ❤️</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#f8f5ef;font-family:Georgia,serif}
 #scene{position:fixed;inset:0}
-#intro{position:fixed;inset:0;z-index:5;background:linear-gradient(#fffdf8,#eee5d7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
+
+#intro{
+ position:fixed;inset:0;z-index:5;
+ background:linear-gradient(#fffdf8,#eee5d7);
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;padding:25px
+}
 #intro h1{font-size:clamp(35px,8vw,65px);color:#94713b;margin:10px}
 #intro p{color:#76634d;font-size:17px}
-button{border:1px solid #b79559;background:#fffaf0;color:#76592e;padding:12px 17px;border-radius:30px;font-size:14px;cursor:pointer;font-family:inherit}
+
+button{
+ border:1px solid #b79559;background:#fffaf0;
+ color:#76592e;padding:12px 17px;border-radius:30px;
+ font-size:14px;cursor:pointer;font-family:inherit
+}
 #enter{background:#a98445;color:white;margin-top:20px}
-#heading{position:fixed;top:14px;left:0;right:0;text-align:center;color:#876638;pointer-events:none;font-size:19px;text-shadow:0 1px 5px white}
-#instructions{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#ffffffdf;padding:9px 13px;border-radius:20px;color:#76592e;font:12px Arial;white-space:nowrap}
-#controls{position:fixed;bottom:62px;left:12px;display:none;grid-template-columns:repeat(3,46px);gap:5px}
+
+#heading{
+ position:fixed;top:14px;left:0;right:0;
+ text-align:center;color:#876638;
+ pointer-events:none;font-size:19px;
+ text-shadow:0 1px 5px white
+}
+
+#instructions{
+ position:fixed;bottom:15px;left:50%;
+ transform:translateX(-50%);
+ background:#ffffffdf;padding:9px 13px;
+ border-radius:20px;color:#76592e;
+ font:12px Arial;white-space:nowrap
+}
+
+#controls{
+ position:fixed;bottom:62px;left:12px;
+ display:none;grid-template-columns:repeat(3,46px);gap:5px
+}
 #controls button{padding:11px 0;background:#fffdf0dd;touch-action:none}
+
 #birthday{position:fixed;top:15px;right:12px;z-index:3}
-#specialControls{position:fixed;top:62px;right:12px;z-index:3;display:flex;flex-direction:column;gap:7px}
+#specialControls{
+ position:fixed;top:62px;right:12px;z-index:3;
+ display:flex;flex-direction:column;gap:7px
+}
 #specialControls button{background:#fffaf0ee;min-width:145px}
-#letter,#photo{display:none;position:fixed;inset:0;z-index:8;background:#000b;align-items:center;justify-content:center;padding:20px}
-.paper{background:#fffaf0;border:2px solid #c5a46b;border-radius:12px;padding:25px;max-width:440px;width:100%;text-align:center;color:#73552e;line-height:1.8;max-height:85vh;overflow:auto}
+
+#letter,#photo{
+ display:none;position:fixed;inset:0;z-index:8;
+ background:#000b;align-items:center;
+ justify-content:center;padding:20px
+}
+.paper{
+ background:#fffaf0;border:2px solid #c5a46b;
+ border-radius:12px;padding:25px;max-width:440px;
+ width:100%;text-align:center;color:#73552e;
+ line-height:1.8;max-height:85vh;overflow:auto
+}
 #photo{z-index:9}
-#photo img{max-width:90vw;max-height:70vh;object-fit:contain;border:9px solid #c5a46b}
+#photo img{
+ max-width:90vw;max-height:70vh;
+ object-fit:contain;border:9px solid #c5a46b
+}
 #photoClose{position:absolute;top:18px;right:18px}
-#celebration{display:none;position:fixed;inset:0;z-index:10;pointer-events:none;align-items:center;justify-content:center;text-align:center;background:#0002}
-#celebration span{font-size:clamp(27px,6vw,52px);font-weight:bold;color:#fff5d8;text-shadow:0 3px 12px #702b16,0 0 20px #b77b29;animation:party .7s infinite alternate}
-@keyframes party{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
+
+#celebration{
+ display:none;position:fixed;inset:0;z-index:10;
+ pointer-events:none;align-items:center;
+ justify-content:center;text-align:center;background:#0002
+}
+#celebration span{
+ font-size:clamp(27px,6vw,52px);font-weight:bold;
+ color:#fff5d8;text-shadow:0 3px 12px #702b16,0 0 20px #b77b29;
+ animation:party .7s infinite alternate
+}
+@keyframes party{
+ from{transform:scale(.94) rotate(-2deg)}
+ to{transform:scale(1.06) rotate(2deg)}
+}
 </style>
 </head>
+
 <body>
 
 <div id="scene"></div>
@@ -40,11 +100,12 @@ button{border:1px solid #b79559;background:#fffaf0;color:#76592e;padding:12px 17
  <h1>The Museum of You</h1>
  <p>A Rare Antique Piece</p>
  <p style="font-size:14px">A little birthday museum made with lots of love ❤️</p>
- <button id="enter" onclick="document.getElementById('intro').style.display='none';document.getElementById('controls').style.display='grid';">ENTER THE MUSEUM</button>
+ <button id="enter">ENTER THE MUSEUM</button>
 </div>
 
 <div id="heading">THE MUSEUM OF YOU</div>
-<button id="birthday" onclick="showLetter()">💌 Birthday Letter</button>
+
+<button id="birthday">💌 Birthday Letter</button>
 
 <div id="specialControls">
  <button id="hugButton">🤗 Hug ❤️</button>
@@ -56,7 +117,9 @@ button{border:1px solid #b79559;background:#fffaf0;color:#76592e;padding:12px 17
 
 <div id="controls">
  <span></span><button data-move="forward">▲</button><span></span>
- <button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
+ <button data-move="left">◀</button>
+ <button data-move="back">▼</button>
+ <button data-move="right">▶</button>
 </div>
 
 <div id="letter">
@@ -70,35 +133,42 @@ button{border:1px solid #b79559;background:#fffaf0;color:#76592e;padding:12px 17
   <p>Keep smiling, keep annoying everyone and never stop being your wonderfully weird self.</p>
   <h3>Stay priceless, Mr. Antique! ❤️</h3>
   <p>With lots of love and a lifetime supply of teasing.</p>
-  <button onclick="hideLetter()">Close with love</button>
+  <button id="closeLetter">Close with love</button>
  </div>
 </div>
 
 <div id="photo">
- <button id="photoClose" onclick="closePhoto()">✕ Close</button>
+ <button id="photoClose">✕ Close</button>
  <div style="text-align:center;color:white">
   <img id="largePhoto" src="" alt="Our memory">
   <p id="photoCaption"></p>
  </div>
 </div>
 
-<div id="celebration"><span>YAYYY! Let's Celebrate! 🎉</span></div>
+<div id="celebration">
+ <span>YAYYY! Let's Celebrate! 🎉</span>
+</div>
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+/* SCENE SETUP */
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xf5f0e8);
 scene.fog=new THREE.Fog(0xf5f0e8,25,48);
 
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
+
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
+
 document.getElementById('scene').appendChild(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xffffff,0xc8b79b,2));
+
 const light=new THREE.DirectionalLight(0xffffff,2);
 light.position.set(2,10,7);
 light.castShadow=true;
@@ -107,6 +177,7 @@ scene.add(light);
 function mat(color,roughness=.8){
  return new THREE.MeshStandardMaterial({color,roughness});
 }
+
 function cube(w,h,d,x,y,z,color){
  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
  m.position.set(x,y,z);
@@ -116,7 +187,8 @@ function cube(w,h,d,x,y,z,color){
  return m;
 }
 
-// MUSEUM ROOM
+/* MUSEUM ROOM */
+
 cube(22,.35,19,0,-.2,0,0xe9e1d5);
 cube(22,12,.35,0,5.8,-9.5,0xfffdf8);
 cube(.35,12,19,-11,5.8,0,0xfaf7f0);
@@ -129,7 +201,11 @@ for(let x=-8;x<=8;x+=4){
  scene.add(lamp);
 }
 
+/* PHOTO GALLERY */
+
 const gold=mat(0xc19a53,.35);
+const photoObjects=[];
+
 const photoNames=Array.from({length:10},(_,i)=>"Memory No. "+(i+1));
 
 const photoFiles=[
@@ -145,9 +221,6 @@ const photoFiles=[
  "Picsart_26-10-20_23-46-04-466.jpg"
 ];
 
-const photoObjects=[];
-
-// PHOTO TEXTURE — NO PLACEHOLDER WRITING
 function photoTexture(index){
  const c=document.createElement('canvas');
  c.width=500;
@@ -161,6 +234,7 @@ function photoTexture(index){
  tex.colorSpace=THREE.SRGBColorSpace;
 
  const img=new Image();
+
  img.onload=()=>{
   const s=Math.max(500/img.width,360/img.height);
   const w=img.width*s;
@@ -173,6 +247,7 @@ function photoTexture(index){
 
  img.onerror=()=>console.log('Photo not found:',photoFiles[index]);
  img.src=photoFiles[index];
+
  return tex;
 }
 
@@ -204,6 +279,7 @@ function addPhotoFrame(index,position,rotationY){
   new THREE.PlaneGeometry(width-.25,height-.25),
   new THREE.MeshBasicMaterial({map:photoTexture(index)})
  );
+
  picture.position.z=.105;
  frame.add(picture);
 
@@ -211,28 +287,33 @@ function addPhotoFrame(index,position,rotationY){
  photoObjects.push(frame);
 }
 
-// FIVE FRAMES ON EACH SIDE WALL
 for(let i=0;i<5;i++){
  const z=-7+i*3.4;
+
  addPhotoFrame(i,new THREE.Vector3(-10.78,5.5,z),Math.PI/2);
  addPhotoFrame(i+5,new THREE.Vector3(10.78,5.5,z),-Math.PI/2);
 }
 
-// FRONT WALL BIRTHDAY MESSAGE
+/* FRONT WALL BIRTHDAY MESSAGE */
+
 const signCanvas=document.createElement('canvas');
 signCanvas.width=1200;
 signCanvas.height=500;
 
 const sctx=signCanvas.getContext('2d');
+
 sctx.fillStyle='#fffaf0';
 sctx.fillRect(0,0,1200,500);
+
 sctx.strokeStyle='#c19a53';
 sctx.lineWidth=12;
 sctx.strokeRect(15,15,1170,470);
+
 sctx.textAlign='center';
 sctx.fillStyle='#94713b';
 sctx.font='72px Georgia';
 sctx.fillText('Happy Birthday',600,190);
+
 sctx.fillStyle='#76502d';
 sctx.font='italic 78px cursive';
 sctx.fillText('My Jigar Ka Tukda ❤️',600,315);
@@ -241,15 +322,18 @@ const frontSign=new THREE.Mesh(
  new THREE.PlaneGeometry(10,4.2),
  new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(signCanvas)})
 );
+
 frontSign.position.set(0,7,-9.28);
 scene.add(frontSign);
 
-// FLOOR DECORATION
+/* FLOOR DECORATION */
+
 for(let x=-9;x<=9;x+=2){
  cube(.035,.02,16,x,.005,0,0xc6a66e);
 }
 
-// COUPLE WALKING TOGETHER
+/* COUPLE */
+
 const coupleRoot=new THREE.Group();
 coupleRoot.position.set(0,0,2);
 coupleRoot.rotation.y=Math.PI;
@@ -258,21 +342,31 @@ scene.add(coupleRoot);
 function makePerson(x,shirt,hairColor,trouserColor){
  const g=new THREE.Group();
 
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(.36,.78,5,12),mat(shirt));
+ const body=new THREE.Mesh(
+  new THREE.CapsuleGeometry(.36,.78,5,12),mat(shirt)
+ );
  body.position.y=1.2;
  g.add(body);
 
- const head=new THREE.Mesh(new THREE.SphereGeometry(.36,24,24),mat(0xf2c7a6));
+ const head=new THREE.Mesh(
+  new THREE.SphereGeometry(.36,24,24),mat(0xf2c7a6)
+ );
  head.position.y=2.02;
  g.add(head);
 
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.39,20,16,0,Math.PI*2,0,Math.PI/2),mat(hairColor));
+ const hair=new THREE.Mesh(
+  new THREE.SphereGeometry(.39,20,16,0,Math.PI*2,0,Math.PI/2),
+  mat(hairColor)
+ );
  hair.position.y=2.16;
  g.add(hair);
 
  const eyeMat=new THREE.MeshBasicMaterial({color:0x38251d});
+
  for(const ex of [-.13,.13]){
-  const eye=new THREE.Mesh(new THREE.SphereGeometry(.03,10,10),eyeMat);
+  const eye=new THREE.Mesh(
+   new THREE.SphereGeometry(.03,10,10),eyeMat
+  );
   eye.position.set(ex,2.06,.33);
   g.add(eye);
  }
@@ -283,11 +377,500 @@ function makePerson(x,shirt,hairColor,trouserColor){
  for(const side of ['left','right']){
   const sign=side==='left'?-1:1;
   const pivot=new THREE.Group();
+
   pivot.position.set(sign*.31,1.55,0);
 
-  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.46,4,8),mat(shirt));
+  const arm=new THREE.Mesh(
+   new THREE.CapsuleGeometry(.115,.46,4,8),mat(shirt)
+  );
   arm.position.y=-.26;
   pivot.add(arm);
+
+  const hand=new THREE.Mesh(
+   new THREE.SphereGeometry(.12,12,12),skin
+  );
+  hand.position.y=-.54;
+  pivot.add(hand);
+
+  g.add(pivot);
+  arms[side]=pivot;
+ }
+
+ const legs={};
+
+ for(const side of ['left','right']){
+  const sign=side==='left'?-1:1;
+  const pivot=new THREE.Group();
+
+  pivot.position.set(sign*.17,.62,0);
+
+  const leg=new THREE.Mesh(
+   new THREE.CapsuleGeometry(.14,.5,4,8),mat(trouserColor)
+  );
+  leg.position.y=-.3;
+  pivot.add(leg);
+
+  const foot=new THREE.Mesh(
+   new THREE.BoxGeometry(.25,.13,.38),mat(0x34251f)
+  );
+  foot.position.set(0,-.57,.09);
+  pivot.add(foot);
+
+  g.add(pivot);
+  legs[side]=pivot;
+ }
+
+ g.userData={arms,legs};
+ g.position.x=x;
+ coupleRoot.add(g);
+
+ return g;
+}
+
+const avatar1=makePerson(-.48,0xb88c9c,0x49352e,0x59424b);
+const avatar2=makePerson(.48,0x8b9dbd,0x34251f,0x29394e);
+
+function holdingHands(){
+ avatar1.userData.arms.left.rotation.z=0;
+ avatar1.userData.arms.right.rotation.z=.9;
+ avatar2.userData.arms.left.rotation.z=-.9;
+ avatar2.userData.arms.right.rotation.z=0;
+}
+holdingHands();
+
+/* HUG */
+
+let hugProgress=0;
+let hugDirection=0;
+let hugHold=0;
+
+document.getElementById('hugButton').addEventListener('click',()=>{
+ if(hugDirection!==0)return;
+ hugDirection=1;
+ hugHold=0;
+});
+
+/* GRAND DARK CHOCOLATE CAKE */
+
+const cakeGroup=new THREE.Group();
+cakeGroup.position.set(8,0,-3);
+scene.add(cakeGroup);
+
+const chocolate=mat(0x32130f,.28);
+const ganache=mat(0x1b0908,.2);
+const milkChocolate=mat(0x5a281b,.3);
+const goldCake=mat(0xd6ad55,.3);
+const berryRed=mat(0xc92838,.35);
+const leafGreen=mat(0x39733a,.5);
+
+function cakeCylinder(rt,rb,h,y,material){
+ const m=new THREE.Mesh(
+  new THREE.CylinderGeometry(rt,rb,h,48),material
+ );
+ m.position.y=y;
+ cakeGroup.add(m);
+ return m;
+}
+
+cakeCylinder(.99,.99,.62,.31,chocolate);
+cakeCylinder(.75,.75,.52,.88,milkChocolate);
+cakeCylinder(.50,.50,.43,1.355,chocolate);
+
+cakeCylinder(.99,.99,.09,.64,ganache);
+cakeCylinder(.75,.75,.09,1.15,ganache);
+cakeCylinder(.50,.50,.09,1.58,ganache);
+
+function drips(radius,y,count,length,size){
+ for(let i=0;i<count;i++){
+  const a=i/count*Math.PI*2;
+  const h=length*(.55+Math.random()*.65);
+
+  const m=new THREE.Mesh(
+   new THREE.SphereGeometry(size,12,12),ganache
+  );
+
+  m.scale.set(.8,h/size,.8);
+  m.position.set(
+   Math.cos(a)*radius,
+   y-h*.45,
+   Math.sin(a)*radius
+  );
+
+  cakeGroup.add(m);
+ }
+}
+
+drips(.97,.68,26,.23,.07);
+drips(.73,1.19,22,.18,.06);
+drips(.48,1.62,18,.14,.05);
+
+function pearls(r,y,n){
+ for(let i=0;i<n;i++){
+  const a=i/n*Math.PI*2;
+
+  const p=new THREE.Mesh(
+   new THREE.SphereGeometry(.045,12,12),goldCake
+  );
+
+  p.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+  cakeGroup.add(p);
+ }
+}
+
+pearls(.98,.36,22);
+pearls(.74,.94,18);
+pearls(.49,1.4,14);
+
+for(let i=0;i<7;i++){
+ const a=i/7*Math.PI*2;
+
+ const berry=new THREE.Mesh(
+  new THREE.SphereGeometry(.13,16,16),berryRed
+ );
+ berry.scale.set(.8,1.2,.8);
+ berry.position.set(Math.cos(a)*.29,1.76,Math.sin(a)*.29);
+ cakeGroup.add(berry);
+
+ const leaf=new THREE.Mesh(
+  new THREE.ConeGeometry(.065,.12,8),leafGreen
+ );
+ leaf.position.set(berry.position.x,1.91,berry.position.z);
+ cakeGroup.add(leaf);
+}
+
+for(let i=0;i<5;i++){
+ const curl=new THREE.Mesh(
+  new THREE.TorusGeometry(.09,.025,8,20),milkChocolate
+ );
+ curl.position.set(
+  Math.cos(i*1.25)*.19,
+  1.82,
+  Math.sin(i*1.25)*.19
+ );
+ curl.rotation.x=Math.PI/2;
+ cakeGroup.add(curl);
+}
+
+/* FIVE GOLDEN CANDLES */
+
+const flames=[];
+
+const candlePositions=[
+ [0,0,1.88],
+ [-.23,-.18,1.82],
+ [.23,-.18,1.82],
+ [-.23,.18,1.82],
+ [.23,.18,1.82]
+];
+
+candlePositions.forEach(([x,z,y])=>{
+ const candle=new THREE.Mesh(
+  new THREE.CylinderGeometry(.035,.04,.42,16),goldCake
+ );
+ candle.position.set(x,y,z);
+ cakeGroup.add(candle);
+
+ const flame=new THREE.Mesh(
+  new THREE.SphereGeometry(.085,16,16),
+  new THREE.MeshBasicMaterial({color:0xffa52c})
+ );
+
+ flame.position.set(x,y+.25,z);
+ flame.scale.set(.8,1.35,.8);
+ cakeGroup.add(flame);
+ flames.push(flame);
+});
+
+document.getElementById('blowButton').addEventListener('click',()=>{
+ flames.forEach(f=>f.visible=false);
+ document.getElementById('blowButton').textContent='✨ Wish made!';
+});
+
+/* CAKE CUTTING */
+
+const sliceGroup=new THREE.Group();
+sliceGroup.position.set(8,0,-3);
+scene.add(sliceGroup);
+
+const sliceTop=new THREE.Mesh(
+ new THREE.CylinderGeometry(.48,.48,.12,48,1,false,0,Math.PI/3),
+ mat(0x24100d)
+);
+sliceTop.position.set(.58,.66,0);
+sliceGroup.add(sliceTop);
+
+const sliceSide=new THREE.Mesh(
+ new THREE.CylinderGeometry(.48,.48,.55,48,1,false,0,Math.PI/3),
+ mat(0x5a281b)
+);
+sliceSide.position.set(.58,.32,0);
+sliceGroup.add(sliceSide);
+
+sliceGroup.visible=false;
+
+const knifeGroup=new THREE.Group();
+
+const blade=new THREE.Mesh(
+ new THREE.BoxGeometry(.07,.55,.035),
+ mat(0xc8cdd2,.2)
+);
+blade.position.y=.25;
+knifeGroup.add(blade);
+
+const handle=new THREE.Mesh(
+ new THREE.CylinderGeometry(.055,.055,.35,12),
+ mat(0x543326)
+);
+handle.position.y=-.18;
+knifeGroup.add(handle);
+
+knifeGroup.position.set(8,2.8,-2.4);
+knifeGroup.rotation.z=-.5;
+scene.add(knifeGroup);
+knifeGroup.visible=false;
+
+let cakeCut=false;
+let cutProgress=0;
+let cutStage=0;
+
+/* CONFETTI AND POPPERS */
+
+const confetti=[];
+const confettiColors=[
+ 0xff3b6b,0xffd447,0x4ac7ff,
+ 0x9d68ff,0x4ed69a,0xff8b36
+];
+
+function burstAt(x,y,z){
+ for(let i=0;i<75;i++){
+  const m=new THREE.Mesh(
+   new THREE.BoxGeometry(.07,.12,.035),
+   new THREE.MeshBasicMaterial({
+    color:confettiColors[Math.floor(Math.random()*confettiColors.length)]
+   })
+  );
+
+  m.position.set(x,y,z);
+  scene.add(m);
+
+  const velocity=new THREE.Vector3(
+   (Math.random()-.5)*7,
+   Math.random()*6+2,
+   (Math.random()-.5)*5
+  );
+
+  confetti.push({
+   mesh:m,
+   velocity,
+   life:3+Math.random()*2
+  });
+ }
+}
+
+function burstBothSides(){
+ burstAt(6,2,-2);
+ burstAt(10,2,-2);
+ burstAt(-6,2,-2);
+ burstAt(-10,2,-2);
+}
+
+document.getElementById('cutButton').addEventListener('click',()=>{
+ if(cakeCut)return;
+
+ cakeCut=true;
+ cutProgress=0;
+ cutStage=1;
+
+ sliceGroup.visible=true;
+ knifeGroup.visible=true;
+
+ document.getElementById('cutButton').textContent='🎉 Cake cut!';
+ document.getElementById('celebration').style.display='flex';
+
+ burstBothSides();
+
+ setTimeout(()=>{
+  document.getElementById('celebration').style.display='none';
+ },4200);
+});
+
+/* MOVEMENT CONTROLS */
+
+let keys={};
+
+let moving={
+ forward:false,
+ back:false,
+ left:false,
+ right:false
+};
+
+let started=false;
+
+window.addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+
+ if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)){
+  e.preventDefault();
+ }
+
+ keys[k]=true;
+});
+
+window.addEventListener('keyup',e=>{
+ keys[e.key.toLowerCase()]=false;
+});
+
+window.addEventListener('blur',()=>{
+ keys={};
+ moving={forward:false,back:false,left:false,right:false};
+});
+
+document.querySelectorAll('[data-move]').forEach(btn=>{
+ const key=btn.dataset.move;
+
+ btn.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  moving[key]=true;
+ });
+
+ const stop=()=>moving[key]=false;
+
+ btn.addEventListener('pointerup',stop);
+ btn.addEventListener('pointerleave',stop);
+ btn.addEventListener('pointercancel',stop);
+});
+
+/* ENTER MUSEUM */
+
+document.getElementById('enter').addEventListener('click',()=>{
+ document.getElementById('intro').style.display='none';
+ document.getElementById('controls').style.display='grid';
+ started=true;
+ updateCamera();
+});
+
+/* LETTER */
+
+document.getElementById('birthday').addEventListener('click',()=>{
+ document.getElementById('letter').style.display='flex';
+});
+
+document.getElementById('closeLetter').addEventListener('click',()=>{
+ document.getElementById('letter').style.display='none';
+});
+
+/* PHOTO VIEWER */
+
+document.getElementById('photoClose').addEventListener('click',()=>{
+ document.getElementById('photo').style.display='none';
+});
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+renderer.domElement.addEventListener('click',event=>{
+ pointer.x=event.clientX/innerWidth*2-1;
+ pointer.y=-(event.clientY/innerHeight)*2+1;
+
+ raycaster.setFromCamera(pointer,camera);
+
+ const hits=raycaster.intersectObjects(photoObjects,true);
+
+ if(hits.length){
+  let obj=hits[0].object;
+
+  while(obj.parent&&obj.userData.index===undefined){
+   obj=obj.parent;
+  }
+
+  if(obj.userData.index!==undefined){
+   openPhoto(obj.userData.index);
+  }
+ }
+});
+
+function openPhoto(i){
+ document.getElementById('largePhoto').src=photoFiles[i];
+ document.getElementById('photoCaption').textContent=photoNames[i];
+ document.getElementById('photo').style.display='flex';
+}
+
+/* CAMERA */
+
+function updateCamera(){
+ const h=coupleRoot.rotation.y;
+
+ const fx=Math.sin(h);
+ const fz=Math.cos(h);
+
+ const desired=new THREE.Vector3(
+  coupleRoot.position.x-fx*5.5,
+  3.5,
+  coupleRoot.position.z-fz*5.5
+ );
+
+ camera.position.copy(desired);
+
+ camera.lookAt(
+  coupleRoot.position.x+fx*3,
+  1.45,
+  coupleRoot.position.z+fz*3
+ );
+}
+
+/* ANIMATION */
+
+const clock=new THREE.Clock();
+let walkTime=0;
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ const delta=Math.min(clock.getDelta(),.05);
+ const t=clock.elapsedTime;
+
+ /* HUG ANIMATION */
+
+ if(hugDirection!==0){
+  hugProgress=THREE.MathUtils.clamp(
+   hugProgress+delta*1.8*hugDirection,0,1
+  );
+
+  const p=hugProgress*hugProgress*(3-2*hugProgress);
+
+  avatar1.position.x=THREE.MathUtils.lerp(-.48,-.25,p);
+  avatar2.position.x=THREE.MathUtils.lerp(.48,.25,p);
+
+  avatar1.rotation.y=THREE.MathUtils.lerp(0,.45,p);
+  avatar2.rotation.y=THREE.MathUtils.lerp(0,-.45,p);
+
+  avatar1.userData.arms.left.rotation.z=THREE.MathUtils.lerp(0,.95,p);
+  avatar1.userData.arms.right.rotation.z=THREE.MathUtils.lerp(.9,-1.05,p);
+
+  avatar2.userData.arms.left.rotation.z=THREE.MathUtils.lerp(-.9,.95,p);
+  avatar2.userData.arms.right.rotation.z=THREE.MathUtils.lerp(0,-1.05,p);
+
+  if(hugDirection===1&&hugProgress>=1){
+   hugHold+=delta;
+   if(hugHold>=1.8)hugDirection=-1;
+  }
+  else if(hugDirection===-1&&hugProgress<=0){
+   hugDirection=0;
+
+   avatar1.position.x=-.48;
+   avatar2.position.x=.48;
+
+   avatar1.rotation.y=0;
+   avatar2.rotation.y=0;
+
+   holdingHands();
+  }
+ }
+
+ /* WALKING */
+
+ let wpivot.add(arm);
 
   const hand=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),skin);
   hand.position.y=-.54;
