@@ -3,63 +3,32 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Museum of You ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#f8f5ef;font-family:Georgia,serif}
 #scene{position:fixed;inset:0}
-#intro{
- position:fixed;inset:0;z-index:5;
- background:linear-gradient(#fffdf8,#eee5d7);
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;text-align:center;padding:25px;
-}
+#intro{position:fixed;inset:0;z-index:5;background:linear-gradient(#fffdf8,#eee5d7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
 #intro h1{font-size:clamp(35px,8vw,65px);color:#94713b;margin:10px}
 #intro p{color:#76634d;font-size:17px}
-button{
- border:1px solid #b79559;background:#fffaf0;color:#76592e;
- padding:13px 20px;border-radius:30px;font-size:15px;
- cursor:pointer;font-family:inherit;
-}
+button{border:1px solid #b79559;background:#fffaf0;color:#76592e;padding:12px 17px;border-radius:30px;font-size:14px;cursor:pointer;font-family:inherit}
 #enter{background:#a98445;color:white;margin-top:20px}
-#heading{
- position:fixed;top:14px;left:0;right:0;text-align:center;
- color:#876638;pointer-events:none;font-size:19px;
- text-shadow:0 1px 5px white;
-}
-#instructions{
- position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
- background:#ffffffdf;padding:9px 15px;border-radius:20px;
- color:#76592e;font:13px Arial;white-space:nowrap;
-}
-#controls{
- position:fixed;bottom:65px;left:15px;display:none;
- grid-template-columns:repeat(3,48px);gap:5px;
-}
-#controls button{padding:12px 0;background:#fffdf0dd}
-#letter{
- display:none;position:fixed;inset:0;z-index:8;
- background:#0008;align-items:center;justify-content:center;padding:20px;
-}
-.paper{
- background:#fffaf0;border:2px solid #c5a46b;
- border-radius:12px;padding:28px;max-width:440px;width:100%;
- text-align:center;color:#73552e;line-height:1.8;
- max-height:85vh;overflow:auto;
-}
-#photo{
- display:none;position:fixed;inset:0;z-index:9;
- background:#000c;align-items:center;justify-content:center;padding:20px;
-}
-#photo img{max-width:90vw;max-height:70vh;object-fit:contain;border:9px solid #c5a46b}
-#photoClose{position:absolute;top:20px;right:20px}
-#birthday{position:fixed;top:55px;right:15px;z-index:3}
-#specialControls{
- position:fixed;top:105px;right:15px;z-index:3;
- display:flex;flex-direction:column;gap:9px;
-}
+#heading{position:fixed;top:14px;left:0;right:0;text-align:center;color:#876638;pointer-events:none;font-size:19px;text-shadow:0 1px 5px white}
+#instructions{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#ffffffdf;padding:9px 13px;border-radius:20px;color:#76592e;font:12px Arial;white-space:nowrap}
+#controls{position:fixed;bottom:62px;left:12px;display:none;grid-template-columns:repeat(3,46px);gap:5px}
+#controls button{padding:11px 0;background:#fffdf0dd;touch-action:none}
+#birthday{position:fixed;top:15px;right:12px;z-index:3}
+#specialControls{position:fixed;top:62px;right:12px;z-index:3;display:flex;flex-direction:column;gap:7px}
 #specialControls button{background:#fffaf0ee;min-width:145px}
+#letter,#photo{display:none;position:fixed;inset:0;z-index:8;background:#000b;align-items:center;justify-content:center;padding:20px}
+.paper{background:#fffaf0;border:2px solid #c5a46b;border-radius:12px;padding:25px;max-width:440px;width:100%;text-align:center;color:#73552e;line-height:1.8;max-height:85vh;overflow:auto}
+#photo{z-index:9}
+#photo img{max-width:90vw;max-height:70vh;object-fit:contain;border:9px solid #c5a46b}
+#photoClose{position:absolute;top:18px;right:18px}
+#celebration{display:none;position:fixed;inset:0;z-index:10;pointer-events:none;align-items:center;justify-content:center;text-align:center;background:#0002}
+#celebration span{font-size:clamp(27px,6vw,52px);font-weight:bold;color:#fff5d8;text-shadow:0 3px 12px #702b16,0 0 20px #b77b29;animation:party .7s infinite alternate}
+@keyframes party{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
 </style>
 </head>
 <body>
@@ -70,7 +39,6 @@ button{
  <div style="font-size:48px">🏛️✨</div>
  <h1>The Museum of You</h1>
  <p>A Rare Antique Piece</p>
- <p>One of One · Priceless · Irreplaceable</p>
  <p style="font-size:14px">A little birthday museum made with lots of love ❤️</p>
  <button id="enter">ENTER THE MUSEUM</button>
 </div>
@@ -81,9 +49,10 @@ button{
 <div id="specialControls">
  <button id="hugButton">🤗 Hug ❤️</button>
  <button id="blowButton">🕯️ Blow the Candles</button>
+ <button id="cutButton">🔪 Cut the Cake 🎂</button>
 </div>
 
-<div id="instructions">Use arrow keys / WASD or the touch controls to explore</div>
+<div id="instructions">Arrow keys / WASD to walk together · Touch arrows to explore</div>
 
 <div id="controls">
  <span></span><button data-move="forward">▲</button><span></span>
@@ -113,72 +82,57 @@ button{
  </div>
 </div>
 
+<div id="celebration"><span>YAYYY! Let's Celebrate! 🎉</span></div>
+
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf5f0e8);
-scene.fog = new THREE.Fog(0xf5f0e8,22,42);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xf5f0e8);
+scene.fog=new THREE.Fog(0xf5f0e8,25,48);
 
-const camera = new THREE.PerspectiveCamera(
- 65,innerWidth/innerHeight,0.1,100
-);
-camera.position.set(0,3.2,10);
-
-const renderer = new THREE.WebGLRenderer({antialias:true});
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
+const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 document.getElementById('scene').appendChild(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xffffff,0xc8b79b,2));
-
 const light=new THREE.DirectionalLight(0xffffff,2);
 light.position.set(2,10,7);
 light.castShadow=true;
 scene.add(light);
 
-function material(color,roughness=0.8){
+function mat(color,roughness=.8){
  return new THREE.MeshStandardMaterial({color,roughness});
 }
-
 function cube(w,h,d,x,y,z,color){
- const mesh=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),material(color)
- );
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- scene.add(mesh);
- return mesh;
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ scene.add(m);
+ return m;
 }
 
-// ONE GRAND GALLERY FLOOR
+// MUSEUM ROOM
 cube(22,.35,19,0,-.2,0,0xe9e1d5);
 cube(22,12,.35,0,5.8,-9.5,0xfffdf8);
 cube(.35,12,19,-11,5.8,0,0xfaf7f0);
 cube(.35,12,19,11,5.8,0,0xfaf7f0);
 cube(22,.35,19,0,11.8,0,0xfffdf8);
 
-// Golden ceiling lights
 for(let x=-8;x<=8;x+=4){
  const lamp=new THREE.PointLight(0xffe2ad,35,12);
  lamp.position.set(x,10,-2);
  scene.add(lamp);
 }
 
-// Photo frame materials
-const gold=material(0xc19a53,0.35);
-const dark=material(0x604b30);
+const gold=mat(0xc19a53,.35);
+const photoNames=Array.from({length:10},(_,i)=>"Memory No. "+(i+1));
 
-const photoNames=[
- "Memory No. 1","Memory No. 2","Memory No. 3",
- "Memory No. 4","Memory No. 5","Memory No. 6",
- "Memory No. 7","Memory No. 8","Memory No. 9",
- "Memory No. 10"
-];
-
-const photoFiles = [
+const photoFiles=[
  "20260926_120649.jpg",
  "6670ec02-3f0e-4c56-938e-53bef1f79dc5.png",
  "IMG20250418171306.jpg",
@@ -191,171 +145,537 @@ const photoFiles = [
  "Picsart_26-10-20_23-46-04-466.jpg"
 ];
 
-let photoObjects = [];
+const photoObjects=[];
 
-function createPhotoTexture(index) {
- const canvas = document.createElement("canvas");
- canvas.width = 500;
- canvas.height = 360;
+// PHOTO TEXTURE — NO PLACEHOLDER WRITING
+function photoTexture(index){
+ const c=document.createElement('canvas');
+ c.width=500;
+ c.height=360;
 
- const ctx = canvas.getContext("2d");
- ctx.fillStyle = "#f2e9da";
- ctx.fillRect(0, 0, 500, 360);
- ctx.fillStyle = "#a0804e";
- ctx.font = "bold 30px Georgia";
- ctx.textAlign = "center";
- ctx.fillText("Our Memory " + (index + 1), 250, 180);
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#f2e9da';
+ ctx.fillRect(0,0,500,360);
 
- const texture = new THREE.CanvasTexture(canvas);
- texture.colorSpace = THREE.SRGBColorSpace;
+ const tex=new THREE.CanvasTexture(c);
+ tex.colorSpace=THREE.SRGBColorSpace;
 
- const img = new Image();
- img.onload = () => {
-   const scale = Math.max(
-     500 / img.width,
-     360 / img.height
-   );
-   const w = img.width * scale;
-   const h = img.height * scale;
+ const img=new Image();
+ img.onload=()=>{
+  const s=Math.max(500/img.width,360/img.height);
+  const w=img.width*s;
+  const h=img.height*s;
 
-   ctx.clearRect(0, 0, 500, 360);
-   ctx.drawImage(
-     img,
-     (500 - w) / 2,
-     (360 - h) / 2,
-     w,
-     h
-   );
-   texture.needsUpdate = true;
+  ctx.clearRect(0,0,500,360);
+  ctx.drawImage(img,(500-w)/2,(360-h)/2,w,h);
+  tex.needsUpdate=true;
  };
 
- img.onerror = () => console.log(
-   "Could not load photo:", photoFiles[index]
+ img.onerror=()=>console.log('Photo not found:',photoFiles[index]);
+ img.src=photoFiles[index];
+ return tex;
+}
+
+function addPhotoFrame(index,position,rotationY){
+ const frame=new THREE.Group();
+ frame.position.copy(position);
+ frame.rotation.y=rotationY;
+ scene.add(frame);
+
+ const width=2.5,height=2.15,b=.13;
+
+ const top=new THREE.Mesh(new THREE.BoxGeometry(width,b,.18),gold);
+ top.position.y=height/2;
+ frame.add(top);
+
+ const bottom=top.clone();
+ bottom.position.y=-height/2;
+ frame.add(bottom);
+
+ const side=new THREE.Mesh(new THREE.BoxGeometry(b,height,.18),gold);
+ side.position.x=-width/2;
+ frame.add(side);
+
+ const side2=side.clone();
+ side2.position.x=width/2;
+ frame.add(side2);
+
+ const picture=new THREE.Mesh(
+  new THREE.PlaneGeometry(width-.25,height-.25),
+  new THREE.MeshBasicMaterial({map:photoTexture(index)})
  );
+ picture.position.z=.105;
+ frame.add(picture);
 
- img.src = photoFiles[index];
- return texture;
+ frame.userData.index=index;
+ photoObjects.push(frame);
 }
 
-function makePlaceholder(number){
- const c=document.createElement('canvas');
- c.width=500;c.height=360;
- const ctx=c.getContext('2d');
- ctx.fillStyle='#f2e9da';ctx.fillRect(0,0,500,360);
- ctx.fillStyle='#a0804e';ctx.font='bold 35px Georgia';
- ctx.textAlign='center';
- ctx.fillText('Our Memory',250,160);
- ctx.font='25px Georgia';
- ctx.fillText('No. '+number,250,210);
- return new THREE.CanvasTexture(c);
+// FIVE FRAMES ON EACH SIDE WALL
+for(let i=0;i<5;i++){
+ const z=-7+i*3.4;
+ addPhotoFrame(i,new THREE.Vector3(-10.78,5.5,z),Math.PI/2);
+ addPhotoFrame(i+5,new THREE.Vector3(10.78,5.5,z),-Math.PI/2);
 }
 
-function addFrames(){
- for(let i=0;i<10;i++){
-  const col=i%5;
-  const row=Math.floor(i/5);
-  const x=-8+col*4;
-  const y=row===0?7.5:4.1;
-  const z=-9.25;
+// FRONT WALL BIRTHDAY MESSAGE
+const signCanvas=document.createElement('canvas');
+signCanvas.width=1200;
+signCanvas.height=500;
 
-  const frame=new THREE.Group();
-  frame.position.set(x,y,z);
-  scene.add(frame);
+const sctx=signCanvas.getContext('2d');
+sctx.fillStyle='#fffaf0';
+sctx.fillRect(0,0,1200,500);
+sctx.strokeStyle='#c19a53';
+sctx.lineWidth=12;
+sctx.strokeRect(15,15,1170,470);
+sctx.textAlign='center';
+sctx.fillStyle='#94713b';
+sctx.font='72px Georgia';
+sctx.fillText('Happy Birthday',600,190);
+sctx.fillStyle='#76502d';
+sctx.font='italic 78px cursive';
+sctx.fillText('My Jigar Ka Tukda ❤️',600,315);
 
-  const border=.13;
-  const width=2.65,height=2.25;
+const frontSign=new THREE.Mesh(
+ new THREE.PlaneGeometry(10,4.2),
+ new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(signCanvas)})
+);
+frontSign.position.set(0,7,-9.28);
+scene.add(frontSign);
 
-  const top=new THREE.Mesh(new THREE.BoxGeometry(width,border,.18),gold);
-  top.position.y=height/2;
-  frame.add(top);
-
-  const bottom=top.clone();
-  bottom.position.y=-height/2;
-  frame.add(bottom);
-
-  const sideGeo=new THREE.BoxGeometry(border,height,.18);
-  const left=new THREE.Mesh(sideGeo,gold);
-  left.position.x=-width/2;
-  frame.add(left);
-
-  const right=left.clone();
-  right.position.x=width/2;
-  frame.add(right);
-
-  const picture=new THREE.Mesh(
-   new THREE.PlaneGeometry(width-.3,height-.3),
-   new THREE.MeshBasicMaterial({map:createPhotoTexture(i)})
-  );
-  picture.position.z=.105;
-  frame.add(picture);
-
-  frame.userData.index=i;
-  photoObjects.push(frame);
- }
-}
-addFrames();
-
-// Floor decorative golden line
+// FLOOR DECORATION
 for(let x=-9;x<=9;x+=2){
  cube(.035,.02,16,x,.005,0,0xc6a66e);
 }
 
-// COUPLE AVATARS — STILL UNTIL HUG BUTTON IS PRESSED
-function makePerson(x,shirt,hat){
- const group=new THREE.Group();
+// COUPLE WALKING TOGETHER
+const coupleRoot=new THREE.Group();
+coupleRoot.position.set(0,0,2);
+coupleRoot.rotation.y=Math.PI;
+scene.add(coupleRoot);
 
- const body=new THREE.Mesh(
-  new THREE.CapsuleGeometry(.42,.8,5,10),
-  material(shirt)
- );
- body.position.y=1.15;
- group.add(body);
+function makePerson(x,shirt,hairColor,trouserColor){
+ const g=new THREE.Group();
 
- const head=new THREE.Mesh(
-  new THREE.SphereGeometry(.42,24,24),
-  material(0xf2c7a6)
- );
- head.position.y=2.05;
- group.add(head);
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.36,.78,5,12),mat(shirt));
+ body.position.y=1.2;
+ g.add(body);
 
- const hair=new THREE.Mesh(
-  new THREE.SphereGeometry(.44,20,16,0,Math.PI*2,0,Math.PI/2),
-  material(hat)
- );
- hair.position.y=2.17;
- group.add(hair);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.36,24,24),mat(0xf2c7a6));
+ head.position.y=2.02;
+ g.add(head);
+
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.39,20,16,0,Math.PI*2,0,Math.PI/2),mat(hairColor));
+ hair.position.y=2.16;
+ g.add(hair);
 
  const eyeMat=new THREE.MeshBasicMaterial({color:0x38251d});
- for(let ex of [-.14,.14]){
-  const eye=new THREE.Mesh(
-   new THREE.SphereGeometry(.035,10,10),eyeMat
-  );
-  eye.position.set(ex,2.08,.38);
-  group.add(eye);
+ for(const ex of [-.13,.13]){
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.03,10,10),eyeMat);
+  eye.position.set(ex,2.06,.33);
+  g.add(eye);
  }
 
- // Articulated arms, used only for the hug action
- const armMaterial=material(shirt);
+ const arms={};
+ const skin=mat(0xf2c7a6);
 
- const leftArm=new THREE.Group();
- leftArm.position.set(-.34,1.52,0);
- const leftMesh=new THREE.Mesh(
-  new THREE.CapsuleGeometry(.13,.48,4,8),armMaterial
+ for(const side of ['left','right']){
+  const sign=side==='left'?-1:1;
+  const pivot=new THREE.Group();
+  pivot.position.set(sign*.31,1.55,0);
+
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.46,4,8),mat(shirt));
+  arm.position.y=-.26;
+  pivot.add(arm);
+
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),skin);
+  hand.position.y=-.54;
+  pivot.add(hand);
+
+  g.add(pivot);
+  arms[side]=pivot;
+ }
+
+ const legs={};
+ for(const side of ['left','right']){
+  const sign=side==='left'?-1:1;
+  const pivot=new THREE.Group();
+  pivot.position.set(sign*.17,.62,0);
+
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.5,4,8),mat(trouserColor));
+  leg.position.y=-.3;
+  pivot.add(leg);
+
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.25,.13,.38),mat(0x34251f));
+  foot.position.set(0,-.57,.09);
+  pivot.add(foot);
+
+  g.add(pivot);
+  legs[side]=pivot;
+ }
+
+ g.userData={arms,legs};
+ g.position.x=x;
+ coupleRoot.add(g);
+ return g;
+}
+
+const avatar1=makePerson(-.48,0xb88c9c,0x49352e,0x59424b);
+const avatar2=makePerson(.48,0x8b9dbd,0x34251f,0x29394e);
+
+function holdingHands(){
+ avatar1.userData.arms.left.rotation.z=0;
+ avatar1.userData.arms.right.rotation.z=.9;
+ avatar2.userData.arms.left.rotation.z=-.9;
+ avatar2.userData.arms.right.rotation.z=0;
+}
+holdingHands();
+
+let hugProgress=0,hugDirection=0,hugHold=0;
+
+document.getElementById('hugButton').addEventListener('click',()=>{
+ if(hugDirection!==0)return;
+ hugDirection=1;
+ hugHold=0;
+});
+
+// GRAND CHOCOLATE CAKE
+const cakeGroup=new THREE.Group();
+cakeGroup.position.set(8,0,-3);
+scene.add(cakeGroup);
+
+const chocolate=mat(0x32130f,.28);
+const ganache=mat(0x1b0908,.2);
+const milkChocolate=mat(0x5a281b,.3);
+const goldCake=mat(0xd6ad55,.3);
+const berryRed=mat(0xc92838,.35);
+const leafGreen=mat(0x39733a,.5);
+
+function cakeCylinder(rt,rb,h,y,material){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,48),material);
+ m.position.y=y;
+ cakeGroup.add(m);
+ return m;
+}
+
+cakeCylinder(.99,.99,.62,.31,chocolate);
+cakeCylinder(.75,.75,.52,.88,milkChocolate);
+cakeCylinder(.50,.50,.43,1.355,chocolate);
+cakeCylinder(.99,.99,.09,.64,ganache);
+cakeCylinder(.75,.75,.09,1.15,ganache);
+cakeCylinder(.50,.50,.09,1.58,ganache);
+
+function drips(radius,y,count,length,size){
+ for(let i=0;i<count;i++){
+  const a=i/count*Math.PI*2;
+  const h=length*(.55+Math.random()*.65);
+
+  const m=new THREE.Mesh(new THREE.SphereGeometry(size,12,12),ganache);
+  m.scale.set(.8,h/size,.8);
+  m.position.set(Math.cos(a)*radius,y-h*.45,Math.sin(a)*radius);
+  cakeGroup.add(m);
+ }
+}
+drips(.97,.68,26,.23,.07);
+drips(.73,1.19,22,.18,.06);
+drips(.48,1.62,18,.14,.05);
+
+function pearls(r,y,n){
+ for(let i=0;i<n;i++){
+  const a=i/n*Math.PI*2;
+  const p=new THREE.Mesh(new THREE.SphereGeometry(.045,12,12),goldCake);
+  p.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+  cakeGroup.add(p);
+ }
+}
+pearls(.98,.36,22);
+pearls(.74,.94,18);
+pearls(.49,1.4,14);
+
+for(let i=0;i<7;i++){
+ const a=i/7*Math.PI*2;
+ const berry=new THREE.Mesh(new THREE.SphereGeometry(.13,16,16),berryRed);
+ berry.scale.set(.8,1.2,.8);
+ berry.position.set(Math.cos(a)*.29,1.76,Math.sin(a)*.29);
+ cakeGroup.add(berry);
+
+ const leaf=new THREE.Mesh(new THREE.ConeGeometry(.065,.12,8),leafGreen);
+ leaf.position.set(berry.position.x,1.91,berry.position.z);
+ cakeGroup.add(leaf);
+}
+
+for(let i=0;i<5;i++){
+ const curl=new THREE.Mesh(new THREE.TorusGeometry(.09,.025,8,20),milkChocolate);
+ curl.position.set(Math.cos(i*1.25)*.19,1.82,Math.sin(i*1.25)*.19);
+ curl.rotation.x=Math.PI/2;
+ cakeGroup.add(curl);
+}
+
+// FIVE CANDLES
+const flames=[];
+const candlePositions=[
+ [0,0,1.88],[-.23,-.18,1.82],[.23,-.18,1.82],
+ [-.23,.18,1.82],[.23,.18,1.82]
+];
+
+candlePositions.forEach(([x,z,y])=>{
+ const candle=new THREE.Mesh(new THREE.CylinderGeometry(.035,.04,.42,16),goldCake);
+ candle.position.set(x,y,z);
+ cakeGroup.add(candle);
+
+ const flame=new THREE.Mesh(
+  new THREE.SphereGeometry(.085,16,16),
+  new THREE.MeshBasicMaterial({color:0xffa52c})
  );
- leftMesh.position.y=-.28;
- leftArm.add(leftMesh);
- group.add(leftArm);
+ flame.position.set(x,y+.25,z);
+ flame.scale.set(.8,1.35,.8);
+ cakeGroup.add(flame);
+ flames.push(flame);
+});
 
- const rightArm=new THREE.Group();
- rightArm.position.set(.34,1.52,0);
- const rightMesh=new THREE.Mesh(
-  new THREE.CapsuleGeometry(.13,.48,4,8),armMaterial
+document.getElementById('blowButton').addEventListener('click',()=>{
+ flames.forEach(f=>f.visible=false);
+ document.getElementById('blowButton').textContent='✨ Wish made!';
+});
+
+// CAKE CUTTING
+const sliceGroup=new THREE.Group();
+sliceGroup.position.set(8,0,-3);
+scene.add(sliceGroup);
+
+const sliceTop=new THREE.Mesh(
+ new THREE.CylinderGeometry(.48,.48,.12,48,1,false,0,Math.PI/3),
+ mat(0x24100d)
+);
+sliceTop.position.set(.58,.66,0);
+sliceGroup.add(sliceTop);
+
+const sliceSide=new THREE.Mesh(
+ new THREE.CylinderGeometry(.48,.48,.55,48,1,false,0,Math.PI/3),
+ mat(0x5a281b)
+);
+sliceSide.position.set(.58,.32,0);
+sliceGroup.add(sliceSide);
+sliceGroup.visible=false;
+
+const knifeGroup=new THREE.Group();
+
+const blade=new THREE.Mesh(
+ new THREE.BoxGeometry(.07,.55,.035),
+ mat(0xc8cdd2,.2)
+);
+blade.position.y=.25;
+knifeGroup.add(blade);
+
+const handle=new THREE.Mesh(
+ new THREE.CylinderGeometry(.055,.055,.35,12),
+ mat(0x543326)
+);
+handle.position.y=-.18;
+knifeGroup.add(handle);
+
+knifeGroup.position.set(8,2.8,-2.4);
+knifeGroup.rotation.z=-.5;
+scene.add(knifeGroup);
+knifeGroup.visible=false;
+
+let cakeCut=false,cutProgress=0,cutStage=0;
+
+document.getElementById('cutButton').addEventListener('click',()=>{
+ if(cakeCut)return;
+
+ cakeCut=true;
+ cutProgress=0;
+ cutStage=1;
+ sliceGroup.visible=true;
+ knifeGroup.visible=true;
+
+ document.getElementById('cutButton').textContent='🎉 Cake cut!';
+ document.getElementById('celebration').style.display='flex';
+
+ burstBothSides();
+
+ setTimeout(()=>{
+  document.getElementById('celebration').style.display='none';
+ },4200);
+});
+
+// PARTY POPPERS
+const confetti=[];
+const confettiColors=[0xff3b6b,0xffd447,0x4ac7ff,0x9d68ff,0x4ed69a,0xff8b36];
+
+function burstAt(x,y,z){
+ for(let i=0;i<75;i++){
+  const m=new THREE.Mesh(
+   new THREE.BoxGeometry(.07,.12,.035),
+   new THREE.MeshBasicMaterial({
+    color:confettiColors[Math.floor(Math.random()*confettiColors.length)]
+   })
+  );
+
+  m.position.set(x,y,z);
+  scene.add(m);
+
+  const velocity=new THREE.Vector3(
+   (Math.random()-.5)*7,
+   Math.random()*6+2,
+   (Math.random()-.5)*5
+  );
+
+  confetti.push({mesh:m,velocity,life:3+Math.random()*2});
+ }
+}
+
+function burstBothSides(){
+ burstAt(6,2,-2);
+ burstAt(10,2,-2);
+ burstAt(-6,2,-2);
+ burstAt(-10,2,-2);
+}
+
+// MOVEMENT CONTROLS
+let keys={};
+let moving={forward:false,back:false,left:false,right:false};
+let started=false;
+
+window.addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
+ keys[k]=true;
+});
+
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+window.addEventListener('blur',()=>{
+ keys={};
+ moving={forward:false,back:false,left:false,right:false};
+});
+
+document.querySelectorAll('[data-move]').forEach(btn=>{
+ const key=btn.dataset.move;
+ btn.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  moving[key]=true;
+ });
+ const stop=()=>moving[key]=false;
+ btn.addEventListener('pointerup',stop);
+ btn.addEventListener('pointerleave',stop);
+ btn.addEventListener('pointercancel',stop);
+});
+
+document.getElementById('enter').addEventListener('click',()=>{
+ document.getElementById('intro').style.display='none';
+ document.getElementById('controls').style.display='grid';
+ started=true;
+});
+
+// CLICKABLE PHOTOS
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+renderer.domElement.addEventListener('click',event=>{
+ pointer.x=event.clientX/innerWidth*2-1;
+ pointer.y=-(event.clientY/innerHeight)*2+1;
+
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(photoObjects,true);
+
+ if(hits.length){
+  let obj=hits[0].object;
+  while(obj.parent&&obj.userData.index===undefined)obj=obj.parent;
+  if(obj.userData.index!==undefined)openPhoto(obj.userData.index);
+ }
+});
+
+function openPhoto(i){
+ document.getElementById('largePhoto').src=photoFiles[i];
+ document.getElementById('photoCaption').textContent=photoNames[i];
+ document.getElementById('photo').style.display='flex';
+}
+
+window.closePhoto=()=>document.getElementById('photo').style.display='none';
+window.showLetter=()=>document.getElementById('letter').style.display='flex';
+window.hideLetter=()=>document.getElementById('letter').style.display='none';
+
+// CAMERA FOLLOW
+function updateCamera(){
+ const h=coupleRoot.rotation.y;
+ const fx=Math.sin(h),fz=Math.cos(h);
+
+ const desired=new THREE.Vector3(
+  coupleRoot.position.x-fx*5.5,
+  3.5,
+  coupleRoot.position.z-fz*5.5
  );
- rightMesh.position.y=-.28;
- rightArm.add(rightMesh);
- group.add(rightArm);
 
- group.userData.arms={left:leftArm,right:rightArm};
+ camera.position.lerp(desired,.12);
+ camera.lookAt(
+  coupleRoot.position.x+fx*3,
+  1.45,
+  coupleRoot.position.z+fz*3
+ );
+}
+
+// ANIMATION
+const clock=new THREE.Clock();
+let walkTime=0;
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ const delta=Math.min(clock.getDelta(),.05);
+ const t=clock.elapsedTime;
+
+ // HUG ANIMATION
+ if(hugDirection!==0){
+  hugProgress=THREE.MathUtils.clamp(hugProgress+delta*1.8*hugDirection,0,1);
+  const p=hugProgress*hugProgress*(3-2*hugProgress);
+
+  avatar1.position.x=THREE.MathUtils.lerp(-.48,-.25,p);
+  avatar2.position.x=THREE.MathUtils.lerp(.48,.25,p);
+
+  avatar1.rotation.y=THREE.MathUtils.lerp(0,.45,p);
+  avatar2.rotation.y=THREE.MathUtils.lerp(0,-.45,p);
+
+  avatar1.userData.arms.left.rotation.z=THREE.MathUtils.lerp(0,.95,p);
+  avatar1.userData.arms.right.rotation.z=THREE.MathUtils.lerp(.9,-1.05,p);
+  avatar2.userData.arms.left.rotation.z=THREE.MathUtils.lerp(-.9,.95,p);
+  avatar2.userData.arms.right.rotation.z=THREE.MathUtils.lerp(0,-1.05,p);
+
+  if(hugDirection===1&&hugProgress>=1){
+   hugHold+=delta;
+   if(hugHold>=1.8)hugDirection=-1;
+  }else if(hugDirection===-1&&hugProgress<=0){
+   hugDirection=0;
+   avatar1.position.x=-.48;
+   avatar2.position.x=.48;
+   avatar1.rotation.y=0;
+   avatar2.rotation.y=0;
+   holdingHands();
+  }
+ }
+
+ // WALKING
+ let walking=false;
+
+ if(started&&hugDirection===0){
+  const f=keys.w||keys.arrowup||moving.forward;
+  const b=keys.s||keys.arrowdown||moving.back;
+  const l=keys.a||keys.arrowleft||moving.left;
+  const r=keys.d||keys.arrowright||moving.right;
+
+  const turn=2.1,speed=3.2;
+
+  if(l){coupleRoot.rotation.y-=turn*delta;walking=true}
+  if(r){coupleRoot.rotation.y+=turn*delta;walking=true}
+
+  let direction=(f?1:0)-(b?1:0);
+  if(l||r)direction=1;
+
+  if(direction!==0){
+   coupleRoot.position.x+=Math.sin(coupleRoot.rotation.y)*speed*delta*direction;
+   coupleRArm,right:rightArm};
  group.position.set(x,0,2);
  scene.add(group);
  return group;
