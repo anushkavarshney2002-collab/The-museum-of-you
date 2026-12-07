@@ -823,4 +823,198 @@ function updateCamera(smooth=false){
 
 updateCamera();
 
-/* A
+
+/* ANIMATION */
+
+const clock=new THREE.Clock();
+let walkTime=0;
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ const delta=Math.min(clock.getDelta(),.05);
+ const t=clock.elapsedTime;
+
+ /* HUG: APPROACH, EMBRACE, RETURN */
+
+ if(hugDirection!==0){
+  hugProgress=THREE.MathUtils.clamp(
+   hugProgress+delta*1.8*hugDirection,0,1
+  );
+
+  const p=hugProgress*hugProgress*(3-2*hugProgress);
+
+  avatar1.position.x=THREE.MathUtils.lerp(-.48,-.25,p);
+  avatar2.position.x=THREE.MathUtils.lerp(.48,.25,p);
+
+  avatar1.rotation.y=THREE.MathUtils.lerp(0,.45,p);
+  avatar2.rotation.y=THREE.MathUtils.lerp(0,-.45,p);
+
+  avatar1.userData.arms.left.rotation.z=THREE.MathUtils.lerp(0,.95,p);
+  avatar1.userData.arms.right.rotation.z=THREE.MathUtils.lerp(.9,-1.05,p);
+  avatar2.userData.arms.left.rotation.z=THREE.MathUtils.lerp(-.9,.95,p);
+  avatar2.userData.arms.right.rotation.z=THREE.MathUtils.lerp(0,-1.05,p);
+
+  if(hugDirection===1&&hugProgress>=1){
+   hugHold+=delta;
+   if(hugHold>=1.8)hugDirection=-1;
+  }else if(hugDirection===-1&&hugProgress<=0){
+   hugDirection=0;
+   avatar1.position.x=-.48;
+   avatar2.position.x=.48;
+   avatar1.rotation.y=0;
+   avatar2.rotation.y=0;
+   holdingHands();
+  }
+ }
+
+ /* WALK TOGETHER */
+
+ const forward=keys.w||keys.arrowup||moving.forward;
+ const backward=keys.s||keys.arrowdown||moving.back;
+ const turnLeft=keys.a||keys.arrowleft||moving.left;
+ const turnRight=keys.d||keys.arrowright||moving.right;
+
+ let walking=false;
+
+ if(window.museumStarted&&hugDirection===0){
+  const turnSpeed=delta*1.8;
+
+  if(turnLeft)coupleRoot.rotation.y+=turnSpeed;
+  if(turnRight)coupleRoot.rotation.y-=turnSpeed;
+
+  const direction=(forward?1:0)-(backward?1:0);
+
+  if(direction!==0){
+   walking=true;
+   const yaw=coupleRoot.rotation.y;
+   const speed=delta*3.0*direction;
+
+   coupleRoot.position.x+=Math.sin(yaw)*speed;
+   coupleRoot.position.z+=Math.cos(yaw)*speed;
+
+   coupleRoot.position.x=THREE.MathUtils.clamp(
+    coupleRoot.position.x,-8.5,8.5
+   );
+
+   coupleRoot.position.z=THREE.MathUtils.clamp(
+    coupleRoot.position.z,-7.5,7.5
+   );
+  }
+ }
+
+ /* NATURAL LEG MOVEMENT */
+
+ if(walking){
+  walkTime+=delta*9;
+
+  [avatar1,avatar2].forEach((avatar,i)=>{
+   const phase=walkTime+i*.35;
+
+   avatar.userData.legs.left.rotation.x=Math.sin(phase)*.48;
+   avatar.userData.legs.right.rotation.x=-Math.sin(phase)*.48;
+
+   avatar.userData.arms.left.rotation.x=-Math.sin(phase)*.16;
+   avatar.userData.arms.right.rotation.x=Math.sin(phase)*.16;
+  });
+ }else{
+  [avatar1,avatar2].forEach(a=>{
+   a.userData.legs.left.rotation.x=0;
+   a.userData.legs.right.rotation.x=0;
+   a.userData.arms.left.rotation.x=0;
+   a.userData.arms.right.rotation.x=0;
+  });
+ }
+
+ /* CANDLE FLICKER */
+
+ flames.forEach((flame,i)=>{
+  if(flame.visible){
+   flame.scale.y=1+Math.sin(t*9+i)*.2;
+  }
+ });
+
+ /* CAKE CUT ANIMATION */
+
+ if(cutStage===1){
+  cutProgress+=delta;
+
+  const p=Math.min(cutProgress/1.1,1);
+
+  knifeGroup.position.y=2.8-p*2.0;
+  knifeGroup.rotation.z=-.5+p*.35;
+
+  if(p>=1){
+   cutStage=2;
+   cutProgress=0;
+  }
+
+ }else if(cutStage===2){
+  cutProgress+=delta;
+
+  const p=Math.min(cutProgress/1.0,1);
+
+  sliceGroup.position.x=7+p*.9;
+
+  if(p>=1){
+   cutStage=3;
+   knifeGroup.visible=false;
+  }
+ }
+
+ /* CONFETTI FALLING */
+
+ for(let i=confetti.length-1;i>=0;i--){
+  const c=confetti[i];
+
+  c.life-=delta;
+  c.velocity.y-=delta*4;
+
+  c.mesh.position.addScaledVector(c.velocity,delta);
+  c.mesh.rotation.x+=delta*5;
+  c.mesh.rotation.y+=delta*4;
+
+  if(c.life<=0||c.mesh.position.y<-.5){
+   scene.remove(c.mesh);
+   c.mesh.geometry.dispose();
+   c.mesh.material.dispose();
+   confetti.splice(i,1);
+  }
+ }
+
+ /* CAMERA FOLLOWS COUPLE */
+
+ if(window.museumStarted){
+  updateCamera(true);
+ }
+
+ renderer.render(scene,camera);
+}
+
+animate();
+
+/* RESIZE */
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+
+/* ERROR HANDLING */
+
+}catch(error){
+ console.error('Museum loading error:',error);
+
+ const box=document.getElementById('errorMessage');
+ box.style.display='block';
+
+ box.textContent=
+ 'The 3D museum could not load. Please check your internet connection and refresh the page. Error: '
+ +error.message;
+}
+</script>
+
+</body>
+</html>
+
